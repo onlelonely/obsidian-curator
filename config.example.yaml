@@ -1,0 +1,152 @@
+# ============================================================
+# Obsidian Curator Configuration
+# ============================================================
+
+# --- Vault Settings ---
+vault:
+  path: "/path/to/your/obsidian/vault"  # CHANGE THIS
+  include_extensions: [".md"]
+  exclude_dirs:
+    - ".git"
+    - ".obsidian"
+    - ".trash"
+    - "templates"
+    - "Assets"
+
+# --- Ollama Settings ---
+ollama:
+  base_url: "http://localhost:11434"
+  llm_model: "qwen3:14b"
+  embed_model: "nomic-embed-text"
+  timeout_seconds: 120
+  max_retries: 3
+  retry_delay_seconds: 2
+
+# --- LLM Behavior ---
+llm:
+  # Truncation for long files (preserve head + tail for context)
+  max_input_chars: 12000
+  truncate_head_chars: 5000
+  truncate_tail_chars: 5000
+
+  # Output constraints
+  tags_min: 3
+  tags_max: 5
+  summary_max_chars: 200
+
+  # Temperature for generation (lower = more deterministic)
+  temperature: 0.3
+
+# --- Category Rules (Path-First Strategy) ---
+# Checked in order. First match wins. LLM only used if no pattern matches.
+category_rules:
+  - pattern: "Atlas/"
+    category: "Atlas"
+  - pattern: "Calendar/"
+    category: "Calendar"
+  - pattern: "Efforts/"
+    category: "Efforts"
+  - pattern: "Teaching/"
+    category: "Efforts"
+  - pattern: "Research/"
+    category: "Efforts"
+  - pattern: "Resources/"
+    category: "Resources"
+  - pattern: "Library/"
+    category: "Atlas"
+  - pattern: "Archive/"
+    category: "Archive"
+  - pattern: "Inbox/"
+    category: "Inbox"
+  - pattern: "Lab/"
+    category: "Inbox"
+
+# Fallback if no pattern matches and LLM doesn't provide valid category
+default_category: "Resources"
+
+# Valid categories (LLM output must be one of these)
+allowed_categories:
+  - "Atlas"
+  - "Calendar"
+  - "Efforts"
+  - "Resources"
+  - "Archive"
+  - "Inbox"
+
+# --- Tag Governance Policy ---
+tag_policy:
+  # Matching thresholds
+  fuzzy_threshold: 0.90        # rapidfuzz ratio
+  semantic_threshold: 0.85     # cosine similarity
+
+  # What to do with completely new tags
+  auto_accept_new_tags: false  # true = add to registry automatically
+
+  # Tags to always reject (case-insensitive, after normalization)
+  blocked_tags:
+    - "note"
+    - "notes"
+    - "draft"
+    - "summary"
+    - "idea"
+    - "todo"
+    - "untitled"
+    - "misc"
+    - "other"
+    - "general"
+
+  # Patterns to reject (substring match after normalization)
+  blocked_patterns:
+    - "test"
+    - "tmp"
+    - "temp"
+    - "example"
+    - "sample"
+
+# --- Frontmatter Field Mapping ---
+frontmatter:
+  # Field names in YAML
+  tags_field: "tags"
+  category_field: "category"
+  summary_field: "summary"
+  status_field: "curator_status"
+
+  # Merge behavior
+  merge_existing_tags: true     # true = union of old + new tags
+  overwrite_summary: false      # false = keep existing summary if present
+  overwrite_category: false     # false = keep existing category if present
+  sort_tags_on_write: true      # alphabetical sort for cleaner diffs
+
+  # Skip files with these status values
+  skip_if_status:
+    - "done"
+    - "frozen"
+    - "manual"
+
+  # Status to set after successful curation (null = don't set)
+  status_after_curate: "curated"
+
+# --- Embedding Cache ---
+embeddings:
+  cache_path: "tags_embeddings.pkl"
+  use_cache: true
+  batch_size: 64
+
+# --- Processing Control ---
+processing:
+  max_files_per_run: 50
+  selection_mode: "modified"  # "all" | "modified" | "random"
+  modified_since_days: 30     # only for selection_mode: "modified"
+  dry_run: true               # IMPORTANT: Start with true!
+
+# --- Backup & Logging ---
+backup:
+  enabled: true
+  dir: ".backup"
+  max_backups_per_file: 3
+
+logging:
+  log_file: "curator_log.csv"
+  proposed_tags_file: "new_tags_proposed.csv"
+  level: "INFO"
+  console_output: true

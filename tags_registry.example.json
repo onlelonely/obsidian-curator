@@ -1,0 +1,84 @@
+{
+  "canonical_tags": [
+    "bioinformatics",
+    "deep-learning",
+    "devcontainer",
+    "docker",
+    "genomics",
+    "grant-writing",
+    "immunology",
+    "literature-review",
+    "machine-learning",
+    "ngs",
+    "pipeline",
+    "proteomics",
+    "protocol",
+    "python",
+    "r-programming",
+    "rnaseq",
+    "single-cell",
+    "statistics",
+    "teaching",
+    "troubleshooting"
+  ],
+
+  "aliases": {
+    "next-generation-sequencing": "ngs",
+    "next generation sequencing": "ngs",
+    "illumina": "ngs",
+    "rna-seq": "rnaseq",
+    "rna sequencing": "rnaseq",
+    "scrna-seq": "single-cell",
+    "single cell": "single-cell",
+    "scrnaseq": "single-cell",
+    "ml": "machine-learning",
+    "ai-ml": "machine-learning",
+    "dl": "deep-learning",
+    "neural-network": "deep-learning",
+    "stats": "statistics",
+    "biostatistics": "statistics",
+    "r": "r-programming",
+    "rlang": "r-programming",
+    "py": "python",
+    "python3": "python",
+    "workflow": "pipeline",
+    "snakemake": "pipeline",
+    "nextflow": "pipeline",
+    "container": "docker",
+    "dev-container": "devcontainer",
+    "vscode-devcontainer": "devcontainer",
+    "course": "teaching",
+    "lecture": "teaching",
+    "grant": "grant-writing",
+    "proposal": "grant-writing",
+    "paper": "literature-review",
+    "review": "literature-review",
+    "sop": "protocol",
+    "debug": "troubleshooting",
+    "error": "troubleshooting",
+    "fix": "troubleshooting"
+  },
+
+  "blocked": [
+    "note",
+    "notes",
+    "draft",
+    "summary",
+    "idea",
+    "todo",
+    "untitled"
+  ],
+
+  "metadata": {
+    "bioinformatics": {
+      "created_at": "2025-11-27T00:00:00",
+      "source": "manual",
+      "description": "General bioinformatics topics"
+    },
+    "ngs": {
+      "created_at": "2025-11-27T00:00:00",
+      "source": "manual",
+      "description": "Next-generation sequencing technologies and analysis"
+    }
+  }
+}

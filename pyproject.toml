@@ -1,0 +1,8 @@
+[project]
+name = "obsidian-curator"
+version = "1.0.0"
+description = "Local LLM-powered Obsidian vault curator with tag governance"
+requires-python = ">=3.10"
+
+[project.scripts]
+curator = "curator.main:main"
